@@ -121,12 +121,15 @@ export interface SchemaEntity {
   tags?: SchemaTagHint[];
 }
 
-/** A publishable bundle of entities under one namespace — the payload of an
- *  on-Nostr schema event (kind 30700). */
+/** A publishable bundle of entities served under one domain — the payload of an
+ *  on-Nostr schema event (kind 30700). The `domain` is the discovery key: it is
+ *  the event's `d` tag, and is intended to be resolvable (e.g. via a
+ *  `.well-known` document) so clients can auto-fetch a site's schema from its
+ *  domain. */
 export interface NostrSchemaDoc {
   name: string;
-  /** Reverse-DNS namespace, e.g. `org.nostr.core` or `ar.lacrypta.labs`. */
-  namespace: string;
+  /** DNS domain that owns/serves this schema, e.g. `nostr.org` or `lacrypta.ar`. */
+  domain: string;
   version: number;
   description?: string;
   entities: SchemaEntity[];

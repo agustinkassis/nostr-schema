@@ -5,7 +5,7 @@ import { CATALOG } from "./_catalog.js";
 
 const doc: NostrSchemaDoc = {
   name: "Nostr Core",
-  namespace: "org.nostr.core",
+  domain: "nostr.org",
   version: 1,
   description: "Core catalog",
   entities: CATALOG,
@@ -15,7 +15,7 @@ describe("on-Nostr schema event", () => {
   it("round-trips build → parse", () => {
     const unsigned = buildSchemaEvent(doc, "publisherpk", 1700000000);
     expect(unsigned.kind).toBe(SCHEMA_KIND);
-    expect(unsigned.tags).toContainEqual(["d", "org.nostr.core"]);
+    expect(unsigned.tags).toContainEqual(["d", "nostr.org"]);
     expect(unsigned.tags).toContainEqual(["t", "nostr-schema"]);
     const parsed = parseSchemaContent(unsigned);
     expect(parsed).toEqual(doc);

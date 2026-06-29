@@ -6,8 +6,9 @@ export const SCHEMA_T_TAG = "nostr-schema";
 export const SCHEMA_VERSION = 1;
 export const SCHEMA_CLIENT_TAG = "nostr-schema";
 
-export function schemaDTag(namespace: string): string {
-  return namespace;
+/** The `d` tag of a schema event is its owning domain — the discovery key. */
+export function schemaDTag(domain: string): string {
+  return domain.trim().toLowerCase();
 }
 
 export type UnsignedEvent = Omit<NostrEvent, "id" | "sig">;
@@ -24,7 +25,7 @@ export function buildSchemaEvent(
     created_at: createdAt,
     content: JSON.stringify(doc),
     tags: [
-      ["d", schemaDTag(doc.namespace)],
+      ["d", schemaDTag(doc.domain)],
       ["t", SCHEMA_T_TAG],
       ["name", doc.name],
       ["ver", String(doc.version)],
@@ -38,7 +39,7 @@ export function parseSchemaContent(event: Pick<NostrEvent, "content">): NostrSch
   try {
     const doc = JSON.parse(event.content) as NostrSchemaDoc;
     if (!doc || typeof doc !== "object") return null;
-    if (typeof doc.namespace !== "string" || !Array.isArray(doc.entities)) return null;
+    if (typeof doc.domain !== "string" || !Array.isArray(doc.entities)) return null;
     return doc;
   } catch {
     return null;
@@ -46,28 +47,38 @@ export function parseSchemaContent(event: Pick<NostrEvent, "content">): NostrSch
 }
 
 export interface FetchSchemaOptions {
-  namespace: string;
-  /** Hex pubkey of the schema publisher (trust anchor). */
-  author: string;
+  /** Domain that owns the schema (the event's `d` tag), e.g. `lacrypta.ar`. */
+  domain: string;
+  /**
+   * Hex pubkey of the schema publisher, used as the trust anchor. Recommended.
+   * When omitted, any publisher's event for this domain is accepted (newest
+   * wins) — convenient for discovery, but unauthenticated. Domain → publisher
+   * resolution (e.g. a `.well-known/nostr-schema.json`) is planned so this can
+   * be derived from the domain itself.
+   */
+  author?: string;
   relays: string[];
   timeoutMs?: number;
 }
 
 /**
- * Discover and fetch a published schema bundle from relays. Uses nostr-tools'
- * SimplePool (dynamically imported so the package has no hard runtime cost when
- * the fetch path is unused).
+ * Discover and fetch a published schema bundle from relays by its domain. Uses
+ * nostr-tools' SimplePool (dynamically imported so the package has no hard
+ * runtime cost when the fetch path is unused).
  */
 export async function fetchSchemaDoc(opts: FetchSchemaOptions): Promise<NostrSchemaDoc | null> {
-  const { namespace, author, relays, timeoutMs = 4000 } = opts;
+  const { domain, author, relays, timeoutMs = 4000 } = opts;
   const { SimplePool } = await import("nostr-tools/pool");
   const pool = new SimplePool();
   const events: NostrEvent[] = [];
-  const closer = pool.subscribe(
-    relays,
-    { kinds: [SCHEMA_KIND], authors: [author], "#d": [schemaDTag(namespace)] },
-    { onevent: (ev: NostrEvent) => events.push(ev) },
-  );
+  const filter: Record<string, unknown> = {
+    kinds: [SCHEMA_KIND],
+    "#d": [schemaDTag(domain)],
+  };
+  if (author) filter.authors = [author];
+  const closer = pool.subscribe(relays, filter as Parameters<typeof pool.subscribe>[1], {
+    onevent: (ev: NostrEvent) => events.push(ev),
+  });
   await new Promise((r) => setTimeout(r, timeoutMs));
   closer.close();
   try {

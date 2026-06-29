@@ -26,7 +26,7 @@ never seen.
 | | |
 | --- | --- |
 | `kind` | `30700` (addressable) |
-| `d` | namespace, reverse-DNS recommended (e.g. `org.nostr.core`) |
+| `d` | the owning DNS domain (e.g. `nostr.org`, `lacrypta.ar`) |
 | `t` | `nostr-schema` (discovery marker) |
 | `name` | human-readable name |
 | `ver` | schema document version (integer, stringified) |
@@ -37,7 +37,7 @@ never seen.
 ```json
 {
   "name": "Nostr Core",
-  "namespace": "org.nostr.core",
+  "domain": "nostr.org",
   "version": 1,
   "entities": [ /* Entity[] */ ]
 }
@@ -97,9 +97,15 @@ Given a concrete event and a relation, a client builds a relay filter:
 ## Discovery & versioning
 
 Clients discover schemas with `{ "kinds": [30700], "#t": ["nostr-schema"] }`,
-optionally constrained by `authors` to trust a publisher. The publisher's pubkey
-is the authority. Because the event is addressable, republishing under the same
-`d` (namespace) replaces it; the `version` field tracks document revisions.
+optionally constrained by `authors` to trust a publisher, or by `#d` to fetch a
+specific domain's schema. The publisher's pubkey is the authority. Because the
+event is addressable, republishing under the same `d` (domain) replaces it; the
+`version` field tracks document revisions.
+
+Because the `d` tag is a domain, clients MAY resolve the domain to a publisher
+and relay set (e.g. via `https://<domain>/.well-known/nostr-schema.json`) and
+then fetch `{ "kinds":[30700], "authors":[<pubkey>], "#d":[<domain>] }` — letting
+a site serve its schema straight from its domain.
 
 ## Relationship to other NIPs
 

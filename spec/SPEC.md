@@ -83,17 +83,29 @@ implements exactly this table.
 
 ## 4. Discovery / on-Nostr schema events
 
-A bundle of entities under one namespace can itself be **published to Nostr** as
-an addressable event so any client can fetch a schema at runtime:
+A bundle of entities served under one **domain** can itself be **published to
+Nostr** as an addressable event so any client can fetch a schema at runtime:
 
 - **kind** `30700` (provisional), addressable.
-- `["d", "<namespace>"]` — reverse-DNS namespace (e.g. `org.nostr.core`).
+- `["d", "<domain>"]` — the owning DNS domain (e.g. `nostr.org`, `lacrypta.ar`).
 - `["t", "nostr-schema"]` — discovery marker. Query `{kinds:[30700],"#t":["nostr-schema"]}`.
 - `["name", ...]`, `["ver", "<version>"]`, `["client", "nostr-schema"]`.
-- `content` — JSON `{ name, namespace, version, entities: Entity[] }`.
+- `content` — JSON `{ name, domain, version, entities: Entity[] }`.
 
-The publisher's pubkey is the authority (no DNS root needed). Versioning is the
-addressable replace + the `version` field.
+The publisher's pubkey is the authority. Versioning is the addressable replace +
+the `version` field.
+
+### Domain-based discovery (planned)
+
+Because the `d` tag is the domain, a client can fetch a site's schema **from the
+domain itself**. The intended flow:
+
+1. Resolve `https://<domain>/.well-known/nostr-schema.json` → `{ pubkey, relays }`.
+2. Fetch `{ kinds:[30700], authors:[pubkey], "#d":[domain] }` from those relays.
+
+Until that resolver exists, `fetchSchemaDoc({ domain, author?, relays })` fetches
+by domain directly — pass `author` as the trust anchor, or omit it to take the
+newest event for the domain (unauthenticated).
 
 ## 5. Generating an explorer
 
