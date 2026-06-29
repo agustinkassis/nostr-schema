@@ -1,0 +1,31 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "rsvp",
+  "label": "Calendar Event RSVP",
+  "nip": 52,
+  "kind": 31925,
+  "identity": "addressable",
+  "description": "A response to a calendar event (NIP-52).",
+  "select": { "kinds": [31925] },
+  "dTagPattern": "<rsvp-id>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "status", "type": "string", "from": "tag:status", "required": true, "description": "accepted | declined | tentative." },
+    { "name": "fb", "type": "string", "from": "tag:fb", "description": "free | busy." }
+  ],
+  "relations": [
+    {
+      "name": "event",
+      "target": "nip52/time-event",
+      "card": "one",
+      "description": "Calendar event being responded to (a tag).",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate", "targetKinds": [31922, 31923] }
+    },
+    {
+      "name": "author",
+      "target": "nip01/profile",
+      "card": "one",
+      "edge": { "dir": "self", "via": "pubkey" }
+    }
+  ]
+}

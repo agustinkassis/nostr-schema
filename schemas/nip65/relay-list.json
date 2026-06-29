@@ -1,0 +1,23 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "relay-list",
+  "label": "Relay List",
+  "nip": 65,
+  "kind": 10002,
+  "identity": "replaceable",
+  "description": "User's read/write relay list (NIP-65). r tags carry relay URLs.",
+  "select": { "kinds": [10002] },
+  "shape": { "ref": "nostrability:nips/nip-65/kind-10002" },
+  "fields": [
+    { "name": "relays", "type": "string[]", "from": "tag:r", "description": "Relay URLs (with optional read/write marker)." }
+  ],
+  "relations": [
+    {
+      "name": "owner",
+      "target": "nip01/profile",
+      "card": "one",
+      "description": "The profile that owns this relay list.",
+      "edge": { "dir": "self", "via": "pubkey" }
+    }
+  ]
+}

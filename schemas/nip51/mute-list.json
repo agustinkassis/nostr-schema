@@ -1,0 +1,28 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "mute-list",
+  "label": "Mute List",
+  "nip": 51,
+  "kind": 10000,
+  "identity": "replaceable",
+  "description": "Things the user wants to hide (NIP-51). Public items in tags; private items encrypted in content.",
+  "select": { "kinds": [10000] },
+  "fields": [
+    { "name": "mutedPubkeys", "type": "string[]", "from": "tag:p" },
+    { "name": "mutedWords", "type": "string[]", "from": "tag:word" }
+  ],
+  "relations": [
+    {
+      "name": "mutedProfiles",
+      "target": "nip01/profile",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    },
+    {
+      "name": "mutedThreads",
+      "target": "nip01/note",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:e", "match": "id" }
+    }
+  ]
+}

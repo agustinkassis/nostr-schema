@@ -1,0 +1,43 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "long-form",
+  "label": "Long-form Article",
+  "nip": 23,
+  "kind": 30023,
+  "identity": "addressable",
+  "description": "Long-form Markdown article (NIP-23). Addressable by kind:pubkey:d.",
+  "select": { "kinds": [30023] },
+  "dTagPattern": "<slug>",
+  "shape": { "ref": "nostrability:nips/nip-23/kind-30023" },
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "title", "type": "string", "from": "tag:title" },
+    { "name": "summary", "type": "string", "from": "tag:summary" },
+    { "name": "image", "type": "string", "from": "tag:image" },
+    { "name": "published_at", "type": "number", "from": "tag:published_at" },
+    { "name": "hashtags", "type": "string[]", "from": "tag:t" },
+    { "name": "content", "type": "string", "description": "Markdown body (raw event content)." }
+  ],
+  "relations": [
+    {
+      "name": "author",
+      "target": "nip01/profile",
+      "card": "one",
+      "edge": { "dir": "self", "via": "pubkey" }
+    },
+    {
+      "name": "references",
+      "target": "nip01/note",
+      "card": "many",
+      "description": "Events referenced via e tags (NIP-27).",
+      "edge": { "dir": "out", "via": "tag:e", "match": "id" }
+    },
+    {
+      "name": "addressableRefs",
+      "target": "nip23/long-form",
+      "card": "many",
+      "description": "Addressable events referenced via a tags (NIP-27).",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate" }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "date-event",
+  "label": "Date-based Calendar Event",
+  "nip": 52,
+  "kind": 31922,
+  "identity": "addressable",
+  "description": "All-day / date-based calendar event (NIP-52).",
+  "select": { "kinds": [31922] },
+  "dTagPattern": "<event-id>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "title", "type": "string", "from": "tag:title", "required": true },
+    { "name": "start", "type": "string", "from": "tag:start", "required": true, "description": "ISO 8601 date (YYYY-MM-DD)." },
+    { "name": "end", "type": "string", "from": "tag:end" },
+    { "name": "location", "type": "string[]", "from": "tag:location" }
+  ],
+  "relations": [
+    {
+      "name": "participants",
+      "target": "nip01/profile",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    },
+    {
+      "name": "calendar",
+      "target": "nip52/calendar",
+      "card": "one",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate", "targetKinds": [31924] }
+    }
+  ]
+}

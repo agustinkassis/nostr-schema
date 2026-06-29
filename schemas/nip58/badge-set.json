@@ -1,0 +1,28 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "badge-set",
+  "label": "Badge Set",
+  "nip": 58,
+  "kind": 30008,
+  "identity": "addressable",
+  "description": "A named, addressable set of badges (NIP-58).",
+  "select": { "kinds": [30008] },
+  "dTagPattern": "<set-id>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true }
+  ],
+  "relations": [
+    {
+      "name": "definitions",
+      "target": "nip58/badge-definition",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate" }
+    },
+    {
+      "name": "awards",
+      "target": "nip58/badge-award",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:e", "match": "id" }
+    }
+  ]
+}

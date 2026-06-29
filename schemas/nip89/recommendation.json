@@ -1,0 +1,23 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "recommendation",
+  "label": "Handler Recommendation",
+  "nip": 89,
+  "kind": 31989,
+  "identity": "addressable",
+  "description": "Recommends handler app(s) for a given event kind (NIP-89). The d tag is the recommended-for kind.",
+  "select": { "kinds": [31989] },
+  "dTagPattern": "<kind>",
+  "fields": [
+    { "name": "kind", "type": "string", "from": "tag:d", "required": true, "description": "Event kind being recommended for." }
+  ],
+  "relations": [
+    {
+      "name": "handlers",
+      "target": "nip89/handler",
+      "card": "many",
+      "description": "Recommended handler applications (a tags).",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate" }
+    }
+  ]
+}

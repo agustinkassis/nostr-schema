@@ -1,0 +1,26 @@
+{
+  "name": "@nostr-schema/core",
+  "version": "0.1.0",
+  "description": "Core SDK for nostr-schema: registry, validation, relationship traversal, and on-Nostr schema events.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "validate": "vitest run src/__tests__/catalog.test.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "nostr-tools": "^2.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.0"
+  }
+}

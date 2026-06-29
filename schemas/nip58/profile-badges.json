@@ -1,0 +1,29 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "profile-badges",
+  "label": "Profile Badges",
+  "nip": 58,
+  "kind": 10008,
+  "identity": "replaceable",
+  "description": "Badges a user chooses to display, as ordered a/e pairs (NIP-58).",
+  "select": { "kinds": [10008] },
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d" }
+  ],
+  "relations": [
+    {
+      "name": "badges",
+      "target": "nip58/badge-definition",
+      "card": "many",
+      "description": "Displayed badge definitions (a tags).",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate" }
+    },
+    {
+      "name": "awards",
+      "target": "nip58/badge-award",
+      "card": "many",
+      "description": "The award events backing each badge (e tags).",
+      "edge": { "dir": "out", "via": "tag:e", "match": "id" }
+    }
+  ]
+}

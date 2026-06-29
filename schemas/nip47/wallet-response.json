@@ -1,0 +1,31 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "wallet-response",
+  "label": "NWC Response",
+  "nip": 47,
+  "kind": 23195,
+  "identity": "regular",
+  "encrypted": true,
+  "description": "Encrypted result from a wallet service to a client (NIP-47).",
+  "select": { "kinds": [23195] },
+  "fields": [
+    { "name": "request", "type": "ref", "from": "tag:e", "ref": "nip47/wallet-request", "match": "id", "required": true },
+    { "name": "client", "type": "ref", "from": "tag:p", "ref": "nip01/profile", "match": "pubkey" }
+  ],
+  "relations": [
+    {
+      "name": "request",
+      "target": "nip47/wallet-request",
+      "card": "one",
+      "description": "Request being answered (e tag).",
+      "edge": { "dir": "out", "via": "tag:e", "match": "id" }
+    },
+    {
+      "name": "client",
+      "target": "nip01/profile",
+      "card": "one",
+      "description": "Client ephemeral key the response is addressed to (p tag).",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "calendar",
+  "label": "Calendar",
+  "nip": 52,
+  "kind": 31924,
+  "identity": "addressable",
+  "description": "A collection of calendar events (NIP-52).",
+  "select": { "kinds": [31924] },
+  "dTagPattern": "<calendar-id>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "title", "type": "string", "from": "tag:title", "required": true }
+  ],
+  "relations": [
+    {
+      "name": "events",
+      "target": "nip52/time-event",
+      "card": "many",
+      "description": "Calendar events in this calendar (a tags, date- or time-based).",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate", "targetKinds": [31922, 31923] }
+    }
+  ]
+}

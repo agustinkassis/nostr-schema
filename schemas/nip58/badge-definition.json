@@ -1,0 +1,28 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "badge-definition",
+  "label": "Badge Definition",
+  "nip": 58,
+  "kind": 30009,
+  "identity": "addressable",
+  "description": "Reusable badge template (NIP-58). Addressable by kind:pubkey:d.",
+  "select": { "kinds": [30009] },
+  "dTagPattern": "<badge-id>",
+  "shape": { "ref": "nostrability:nips/nip-58/kind-30009" },
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "name", "type": "string", "from": "tag:name" },
+    { "name": "description", "type": "string", "from": "tag:description" },
+    { "name": "image", "type": "string", "from": "tag:image" },
+    { "name": "thumb", "type": "string", "from": "tag:thumb" }
+  ],
+  "relations": [
+    {
+      "name": "awards",
+      "target": "nip58/badge-award",
+      "card": "many",
+      "description": "Awards that grant this badge (reverse of award.a).",
+      "edge": { "dir": "in", "via": "tag:a", "match": "coordinate" }
+    }
+  ]
+}

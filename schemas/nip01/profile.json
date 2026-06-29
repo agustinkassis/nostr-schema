@@ -1,0 +1,21 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "profile",
+  "label": "User Profile",
+  "nip": 1,
+  "kind": 0,
+  "identity": "replaceable",
+  "description": "User metadata (NIP-01). Replaceable per pubkey; content is stringified JSON.",
+  "select": { "kinds": [0] },
+  "shape": { "ref": "nostrability:nips/nip-01/kind-0" },
+  "fields": [
+    { "name": "name", "type": "string", "from": "content.name" },
+    { "name": "display_name", "type": "string", "from": "content.display_name" },
+    { "name": "about", "type": "string", "from": "content.about" },
+    { "name": "picture", "type": "string", "from": "content.picture" },
+    { "name": "nip05", "type": "string", "from": "content.nip05" },
+    { "name": "lud16", "type": "string", "from": "content.lud16" },
+    { "name": "website", "type": "string", "from": "content.website" }
+  ],
+  "relations": []
+}

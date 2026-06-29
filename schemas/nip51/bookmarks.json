@@ -1,0 +1,25 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "bookmarks",
+  "label": "Bookmarks",
+  "nip": 51,
+  "kind": 10003,
+  "identity": "replaceable",
+  "description": "Saved notes and articles (NIP-51).",
+  "select": { "kinds": [10003] },
+  "fields": [],
+  "relations": [
+    {
+      "name": "notes",
+      "target": "nip01/note",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:e", "match": "id" }
+    },
+    {
+      "name": "articles",
+      "target": "nip23/long-form",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate" }
+    }
+  ]
+}

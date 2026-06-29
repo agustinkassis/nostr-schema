@@ -1,0 +1,23 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "wallet-notification",
+  "label": "NWC Notification",
+  "nip": 47,
+  "kind": 23197,
+  "identity": "regular",
+  "encrypted": true,
+  "description": "Encrypted push notification from a wallet service to a client (NIP-47, NIP-44 variant).",
+  "select": { "kinds": [23197] },
+  "fields": [
+    { "name": "client", "type": "ref", "from": "tag:p", "ref": "nip01/profile", "match": "pubkey", "required": true }
+  ],
+  "relations": [
+    {
+      "name": "client",
+      "target": "nip01/profile",
+      "card": "one",
+      "description": "Client the notification targets (p tag).",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "app-data",
+  "label": "App-specific Data",
+  "nip": 78,
+  "kind": 30078,
+  "identity": "addressable",
+  "description": "Arbitrary application data (NIP-78). The d tag namespaces the app/context; content is app-defined.",
+  "select": { "kinds": [30078] },
+  "dTagPattern": "<app-namespace>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true, "description": "App/context namespace." },
+    { "name": "data", "type": "unknown", "description": "App-defined content (often JSON)." }
+  ],
+  "relations": []
+}

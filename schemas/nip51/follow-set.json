@@ -1,0 +1,23 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "follow-set",
+  "label": "Follow Set",
+  "nip": 51,
+  "kind": 30000,
+  "identity": "addressable",
+  "description": "A named, addressable set of followed profiles (NIP-51).",
+  "select": { "kinds": [30000] },
+  "dTagPattern": "<set-id>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "title", "type": "string", "from": "tag:title" }
+  ],
+  "relations": [
+    {
+      "name": "profiles",
+      "target": "nip01/profile",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    }
+  ]
+}

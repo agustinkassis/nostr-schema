@@ -1,0 +1,40 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "time-event",
+  "label": "Time-based Calendar Event",
+  "nip": 52,
+  "kind": 31923,
+  "identity": "addressable",
+  "description": "Time-based calendar event with start/end unix timestamps (NIP-52).",
+  "select": { "kinds": [31923] },
+  "dTagPattern": "<event-id>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "title", "type": "string", "from": "tag:title", "required": true },
+    { "name": "start", "type": "number", "from": "tag:start", "required": true, "description": "Unix timestamp (seconds)." },
+    { "name": "end", "type": "number", "from": "tag:end" },
+    { "name": "start_tzid", "type": "string", "from": "tag:start_tzid" },
+    { "name": "location", "type": "string[]", "from": "tag:location" }
+  ],
+  "relations": [
+    {
+      "name": "participants",
+      "target": "nip01/profile",
+      "card": "many",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    },
+    {
+      "name": "calendar",
+      "target": "nip52/calendar",
+      "card": "one",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate", "targetKinds": [31924] }
+    },
+    {
+      "name": "rsvps",
+      "target": "nip52/rsvp",
+      "card": "many",
+      "description": "RSVPs responding to this event (reverse of rsvp.a).",
+      "edge": { "dir": "in", "via": "tag:a", "match": "coordinate", "targetKinds": [31925] }
+    }
+  ]
+}

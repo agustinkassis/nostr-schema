@@ -1,0 +1,23 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "contacts",
+  "label": "Follow List",
+  "nip": 2,
+  "kind": 3,
+  "identity": "replaceable",
+  "description": "Contact / follow list (NIP-02). One per pubkey; follows live in p tags.",
+  "select": { "kinds": [3] },
+  "shape": { "ref": "nostrability:nips/nip-02/kind-3" },
+  "fields": [
+    { "name": "follows", "type": "string[]", "from": "tag:p", "description": "Followed pubkeys." }
+  ],
+  "relations": [
+    {
+      "name": "follows",
+      "target": "nip01/profile",
+      "card": "many",
+      "description": "Profiles this account follows.",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "note",
+  "label": "Text Note",
+  "nip": 1,
+  "kind": 1,
+  "identity": "regular",
+  "description": "Short text note (NIP-01). Content is the plaintext body.",
+  "select": { "kinds": [1] },
+  "shape": { "ref": "nostrability:nips/nip-01/kind-1" },
+  "fields": [
+    { "name": "text", "type": "string", "description": "The note body (raw event content)." }
+  ],
+  "relations": [
+    {
+      "name": "mentions",
+      "target": "nip01/profile",
+      "card": "many",
+      "description": "Profiles mentioned via p tags.",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    },
+    {
+      "name": "references",
+      "target": "nip01/note",
+      "card": "many",
+      "description": "Other events referenced via e tags (replies, mentions).",
+      "edge": { "dir": "out", "via": "tag:e", "match": "id" }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "handler",
+  "label": "Handler Application",
+  "nip": 89,
+  "kind": 31990,
+  "identity": "addressable",
+  "description": "Declares an app that can handle certain event kinds (NIP-89).",
+  "select": { "kinds": [31990] },
+  "dTagPattern": "<handler-id>",
+  "fields": [
+    { "name": "d", "type": "string", "from": "tag:d", "required": true },
+    { "name": "name", "type": "string", "from": "content.name" },
+    { "name": "supportedKinds", "type": "string[]", "from": "tag:k", "description": "Kinds this app handles." }
+  ],
+  "relations": [
+    {
+      "name": "recommendations",
+      "target": "nip89/recommendation",
+      "card": "many",
+      "description": "Recommendations pointing at this handler (reverse of recommendation.a).",
+      "edge": { "dir": "in", "via": "tag:a", "match": "coordinate" }
+    }
+  ]
+}

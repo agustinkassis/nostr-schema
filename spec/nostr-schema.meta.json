@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nostr-schema.org/meta/entity.json",
+  "title": "nostr-schema entity",
+  "description": "Meta-schema validating a single nostr-schema entity document (one Nostr event type).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "kind", "identity", "fields", "relations"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "label": { "type": "string" },
+    "nip": { "type": "integer", "minimum": 1 },
+    "kind": { "type": ["integer", "null"], "minimum": 0 },
+    "identity": { "enum": ["regular", "replaceable", "addressable", "ephemeral", "virtual"] },
+    "encrypted": { "type": "boolean" },
+    "description": { "type": "string" },
+    "select": { "$ref": "#/$defs/select" },
+    "dTagPattern": { "type": "string" },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref"],
+      "properties": { "ref": { "type": "string" } }
+    },
+    "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+    "relations": { "type": "array", "items": { "$ref": "#/$defs/relation" } },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag"],
+        "properties": {
+          "tag": { "type": "string" },
+          "value": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "identity": { "const": "virtual" } } },
+      "then": { "properties": { "kind": { "type": "null" } } },
+      "else": { "properties": { "kind": { "type": "integer" } } }
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "string",
+      "pattern": "^(pubkey|id|created_at|tag:.+|content\\..+)$"
+    },
+    "match": { "enum": ["coordinate", "id", "pubkey", "kind"] },
+    "cardinality": { "enum": ["one", "many"] },
+    "select": {
+      "type": "object",
+      "properties": {
+        "kinds": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "ids": { "type": "array", "items": { "type": "string" } },
+        "limit": { "type": "integer", "minimum": 1 }
+      },
+      "patternProperties": {
+        "^#.+$": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "enum": ["string", "number", "boolean", "string[]", "object", "ref", "unknown"] },
+        "from": { "$ref": "#/$defs/source" },
+        "ref": { "type": "string" },
+        "match": { "$ref": "#/$defs/match" },
+        "card": { "$ref": "#/$defs/cardinality" },
+        "required": { "type": "boolean" },
+        "description": { "type": "string" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dir", "via"],
+      "properties": {
+        "dir": { "enum": ["out", "in", "self", "embed"] },
+        "via": { "$ref": "#/$defs/source" },
+        "match": { "$ref": "#/$defs/match" },
+        "targetKinds": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "target", "card", "edge"],
+      "properties": {
+        "name": { "type": "string" },
+        "target": { "type": "string" },
+        "card": { "$ref": "#/$defs/cardinality" },
+        "description": { "type": "string" },
+        "edge": { "$ref": "#/$defs/edge" }
+      }
+    }
+  }
+}

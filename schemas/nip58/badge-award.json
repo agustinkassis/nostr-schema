@@ -1,0 +1,31 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "badge-award",
+  "label": "Badge Award",
+  "nip": 58,
+  "kind": 8,
+  "identity": "regular",
+  "description": "Grants a badge to one or more recipients (NIP-58).",
+  "select": { "kinds": [8] },
+  "shape": { "ref": "nostrability:nips/nip-58/kind-8" },
+  "fields": [
+    { "name": "badge", "type": "ref", "from": "tag:a", "ref": "nip58/badge-definition", "match": "coordinate", "required": true },
+    { "name": "recipients", "type": "ref", "from": "tag:p", "ref": "nip01/profile", "match": "pubkey", "card": "many", "required": true }
+  ],
+  "relations": [
+    {
+      "name": "definition",
+      "target": "nip58/badge-definition",
+      "card": "one",
+      "description": "The badge being granted.",
+      "edge": { "dir": "out", "via": "tag:a", "match": "coordinate" }
+    },
+    {
+      "name": "recipients",
+      "target": "nip01/profile",
+      "card": "many",
+      "description": "Pubkeys awarded the badge.",
+      "edge": { "dir": "out", "via": "tag:p", "match": "pubkey" }
+    }
+  ]
+}

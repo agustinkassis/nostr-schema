@@ -1,0 +1,23 @@
+{
+  "name": "@nostr-schema/cli",
+  "version": "0.1.0",
+  "description": "CLI to list, validate and inspect the nostr-schema catalog.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "nostr-schema": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@nostr-schema/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.3"
+  }
+}

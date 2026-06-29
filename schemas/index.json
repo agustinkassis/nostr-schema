@@ -1,0 +1,320 @@
+{
+  "name": "nostr-schema core catalog",
+  "version": 1,
+  "count": 23,
+  "nips": [
+    1,
+    2,
+    23,
+    47,
+    51,
+    52,
+    58,
+    65,
+    78,
+    89
+  ],
+  "byKind": {
+    "0": [
+      "nip01/profile"
+    ],
+    "1": [
+      "nip01/note"
+    ],
+    "3": [
+      "nip02/contacts"
+    ],
+    "8": [
+      "nip58/badge-award"
+    ],
+    "10000": [
+      "nip51/mute-list"
+    ],
+    "10002": [
+      "nip65/relay-list"
+    ],
+    "10003": [
+      "nip51/bookmarks"
+    ],
+    "10008": [
+      "nip58/profile-badges"
+    ],
+    "13194": [
+      "nip47/wallet-info"
+    ],
+    "23194": [
+      "nip47/wallet-request"
+    ],
+    "23195": [
+      "nip47/wallet-response"
+    ],
+    "23197": [
+      "nip47/wallet-notification"
+    ],
+    "30000": [
+      "nip51/follow-set"
+    ],
+    "30008": [
+      "nip58/badge-set"
+    ],
+    "30009": [
+      "nip58/badge-definition"
+    ],
+    "30023": [
+      "nip23/long-form"
+    ],
+    "30078": [
+      "nip78/app-data"
+    ],
+    "31922": [
+      "nip52/date-event"
+    ],
+    "31923": [
+      "nip52/time-event"
+    ],
+    "31924": [
+      "nip52/calendar"
+    ],
+    "31925": [
+      "nip52/rsvp"
+    ],
+    "31989": [
+      "nip89/recommendation"
+    ],
+    "31990": [
+      "nip89/handler"
+    ]
+  },
+  "entities": [
+    {
+      "id": "nip01/note",
+      "name": "note",
+      "label": "Text Note",
+      "nip": 1,
+      "kind": 1,
+      "identity": "regular",
+      "relations": 2,
+      "file": "schemas/nip01/note.json"
+    },
+    {
+      "id": "nip01/profile",
+      "name": "profile",
+      "label": "User Profile",
+      "nip": 1,
+      "kind": 0,
+      "identity": "replaceable",
+      "relations": 0,
+      "file": "schemas/nip01/profile.json"
+    },
+    {
+      "id": "nip02/contacts",
+      "name": "contacts",
+      "label": "Follow List",
+      "nip": 2,
+      "kind": 3,
+      "identity": "replaceable",
+      "relations": 1,
+      "file": "schemas/nip02/contacts.json"
+    },
+    {
+      "id": "nip23/long-form",
+      "name": "long-form",
+      "label": "Long-form Article",
+      "nip": 23,
+      "kind": 30023,
+      "identity": "addressable",
+      "relations": 3,
+      "file": "schemas/nip23/long-form.json"
+    },
+    {
+      "id": "nip47/wallet-info",
+      "name": "wallet-info",
+      "label": "NWC Wallet Info",
+      "nip": 47,
+      "kind": 13194,
+      "identity": "replaceable",
+      "relations": 1,
+      "file": "schemas/nip47/wallet-info.json"
+    },
+    {
+      "id": "nip47/wallet-notification",
+      "name": "wallet-notification",
+      "label": "NWC Notification",
+      "nip": 47,
+      "kind": 23197,
+      "identity": "regular",
+      "relations": 1,
+      "file": "schemas/nip47/wallet-notification.json"
+    },
+    {
+      "id": "nip47/wallet-request",
+      "name": "wallet-request",
+      "label": "NWC Request",
+      "nip": 47,
+      "kind": 23194,
+      "identity": "regular",
+      "relations": 2,
+      "file": "schemas/nip47/wallet-request.json"
+    },
+    {
+      "id": "nip47/wallet-response",
+      "name": "wallet-response",
+      "label": "NWC Response",
+      "nip": 47,
+      "kind": 23195,
+      "identity": "regular",
+      "relations": 2,
+      "file": "schemas/nip47/wallet-response.json"
+    },
+    {
+      "id": "nip51/bookmarks",
+      "name": "bookmarks",
+      "label": "Bookmarks",
+      "nip": 51,
+      "kind": 10003,
+      "identity": "replaceable",
+      "relations": 2,
+      "file": "schemas/nip51/bookmarks.json"
+    },
+    {
+      "id": "nip51/follow-set",
+      "name": "follow-set",
+      "label": "Follow Set",
+      "nip": 51,
+      "kind": 30000,
+      "identity": "addressable",
+      "relations": 1,
+      "file": "schemas/nip51/follow-set.json"
+    },
+    {
+      "id": "nip51/mute-list",
+      "name": "mute-list",
+      "label": "Mute List",
+      "nip": 51,
+      "kind": 10000,
+      "identity": "replaceable",
+      "relations": 2,
+      "file": "schemas/nip51/mute-list.json"
+    },
+    {
+      "id": "nip52/calendar",
+      "name": "calendar",
+      "label": "Calendar",
+      "nip": 52,
+      "kind": 31924,
+      "identity": "addressable",
+      "relations": 1,
+      "file": "schemas/nip52/calendar.json"
+    },
+    {
+      "id": "nip52/date-event",
+      "name": "date-event",
+      "label": "Date-based Calendar Event",
+      "nip": 52,
+      "kind": 31922,
+      "identity": "addressable",
+      "relations": 2,
+      "file": "schemas/nip52/date-event.json"
+    },
+    {
+      "id": "nip52/rsvp",
+      "name": "rsvp",
+      "label": "Calendar Event RSVP",
+      "nip": 52,
+      "kind": 31925,
+      "identity": "addressable",
+      "relations": 2,
+      "file": "schemas/nip52/rsvp.json"
+    },
+    {
+      "id": "nip52/time-event",
+      "name": "time-event",
+      "label": "Time-based Calendar Event",
+      "nip": 52,
+      "kind": 31923,
+      "identity": "addressable",
+      "relations": 3,
+      "file": "schemas/nip52/time-event.json"
+    },
+    {
+      "id": "nip58/badge-award",
+      "name": "badge-award",
+      "label": "Badge Award",
+      "nip": 58,
+      "kind": 8,
+      "identity": "regular",
+      "relations": 2,
+      "file": "schemas/nip58/badge-award.json"
+    },
+    {
+      "id": "nip58/badge-definition",
+      "name": "badge-definition",
+      "label": "Badge Definition",
+      "nip": 58,
+      "kind": 30009,
+      "identity": "addressable",
+      "relations": 1,
+      "file": "schemas/nip58/badge-definition.json"
+    },
+    {
+      "id": "nip58/badge-set",
+      "name": "badge-set",
+      "label": "Badge Set",
+      "nip": 58,
+      "kind": 30008,
+      "identity": "addressable",
+      "relations": 2,
+      "file": "schemas/nip58/badge-set.json"
+    },
+    {
+      "id": "nip58/profile-badges",
+      "name": "profile-badges",
+      "label": "Profile Badges",
+      "nip": 58,
+      "kind": 10008,
+      "identity": "replaceable",
+      "relations": 2,
+      "file": "schemas/nip58/profile-badges.json"
+    },
+    {
+      "id": "nip65/relay-list",
+      "name": "relay-list",
+      "label": "Relay List",
+      "nip": 65,
+      "kind": 10002,
+      "identity": "replaceable",
+      "relations": 1,
+      "file": "schemas/nip65/relay-list.json"
+    },
+    {
+      "id": "nip78/app-data",
+      "name": "app-data",
+      "label": "App-specific Data",
+      "nip": 78,
+      "kind": 30078,
+      "identity": "addressable",
+      "relations": 0,
+      "file": "schemas/nip78/app-data.json"
+    },
+    {
+      "id": "nip89/handler",
+      "name": "handler",
+      "label": "Handler Application",
+      "nip": 89,
+      "kind": 31990,
+      "identity": "addressable",
+      "relations": 1,
+      "file": "schemas/nip89/handler.json"
+    },
+    {
+      "id": "nip89/recommendation",
+      "name": "recommendation",
+      "label": "Handler Recommendation",
+      "nip": 89,
+      "kind": 31989,
+      "identity": "addressable",
+      "relations": 1,
+      "file": "schemas/nip89/recommendation.json"
+    }
+  ]
+}

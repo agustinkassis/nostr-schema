@@ -1,0 +1,24 @@
+{
+  "$schema": "../../spec/nostr-schema.meta.json",
+  "name": "wallet-info",
+  "label": "NWC Wallet Info",
+  "nip": 47,
+  "kind": 13194,
+  "identity": "replaceable",
+  "description": "Nostr Wallet Connect capability advertisement, published by the wallet service (NIP-47).",
+  "select": { "kinds": [13194] },
+  "fields": [
+    { "name": "capabilities", "type": "string", "description": "Space-separated supported methods (event content)." },
+    { "name": "notifications", "type": "string", "from": "tag:notifications" },
+    { "name": "encryption", "type": "string", "from": "tag:encryption" }
+  ],
+  "relations": [
+    {
+      "name": "requests",
+      "target": "nip47/wallet-request",
+      "card": "many",
+      "description": "Requests addressed to this wallet service (reverse of request.p).",
+      "edge": { "dir": "in", "via": "tag:p", "match": "pubkey", "targetKinds": [23194] }
+    }
+  ]
+}
