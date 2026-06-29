@@ -1,4 +1,10 @@
 import { SchemaRegistry, type SchemaEntity } from "@nostr-schema/core";
+import { CATALOG } from "./catalog.generated.js";
+
+export { CATALOG };
+
+/** Registry pre-loaded with the bundled core catalog. */
+export const defaultRegistry = new SchemaRegistry(CATALOG);
 
 export type SchemaAccent =
   | "bitcoin"
@@ -8,19 +14,6 @@ export type SchemaAccent =
   | "success"
   | "danger"
   | "foreground";
-
-// Load every catalog entity from the repo's schemas/ folder at build time.
-const mods = import.meta.glob("../../../../schemas/**/*.json", {
-  eager: true,
-  import: "default",
-});
-
-export const CATALOG: SchemaEntity[] = Object.entries(mods)
-  .filter(([p]) => !p.endsWith("/index.json"))
-  .map(([, v]) => v as SchemaEntity)
-  .sort((a, b) => (a.kind ?? 0) - (b.kind ?? 0));
-
-export const registry = new SchemaRegistry(CATALOG);
 
 /** Accent colour for an entity, derived from its storage class. */
 export function accentFor(e: SchemaEntity): SchemaAccent {

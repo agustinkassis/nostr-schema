@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@source "./**/*.{ts,tsx}";
+
+@theme {
+  --color-background: #05070e;
+  --color-background-elevated: #0a0d1a;
+  --color-background-card: #0f1322;
+  --color-foreground: #f4f4f5;
+  --color-foreground-muted: #a1a1aa;
+  --color-foreground-subtle: #71717a;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-bitcoin: #f7931a;
+  --color-lightning: #ffd700;
+  --color-nostr: #a855f7;
+  --color-cyan: #22d3ee;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Scope a sane baseline to the explorer root so it renders correctly even when
+   dropped into a host app with its own styles. */
+.nostr-schema-explorer {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}

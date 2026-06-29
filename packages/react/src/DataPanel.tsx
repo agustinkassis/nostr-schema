@@ -7,10 +7,10 @@ import {
   type NostrEvent,
   type RelayFilter,
   type SchemaEntity,
+  type SchemaRegistry,
   type SchemaRelation,
 } from "@nostr-schema/core";
-import { registry } from "../lib/registry";
-import { cn } from "../lib/cn";
+import { cn } from "./cn.js";
 
 const DEFAULT_RELAY = "wss://relay.damus.io";
 
@@ -33,8 +33,16 @@ async function fetchEvents(relay: string, filters: RelayFilter[], timeoutMs = 35
   return [...seen.values()].sort((a, b) => b.created_at - a.created_at);
 }
 
-export default function DataPanel({ entity }: { entity: SchemaEntity | null }) {
-  const [relay, setRelay] = useState(DEFAULT_RELAY);
+export default function DataPanel({
+  entity,
+  registry,
+  relay: initialRelay = DEFAULT_RELAY,
+}: {
+  entity: SchemaEntity | null;
+  registry: SchemaRegistry;
+  relay?: string;
+}) {
+  const [relay, setRelay] = useState(initialRelay);
   const [events, setEvents] = useState<NostrEvent[]>([]);
   const [loading, setLoading] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -73,7 +81,7 @@ export default function DataPanel({ entity }: { entity: SchemaEntity | null }) {
       const found = filters.length ? await fetchEvents(relay, filters) : [];
       setTraversal({ relation: relation.name, events: found, loading: false });
     },
-    [entity, relay],
+    [entity, relay, registry],
   );
 
   if (!entity) {

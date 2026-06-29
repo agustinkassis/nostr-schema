@@ -9,8 +9,8 @@ import {
 } from "react";
 import { Maximize2, Minus, Plus } from "lucide-react";
 import { entityId, type SchemaEntity } from "@nostr-schema/core";
-import { accentFor, type SchemaAccent } from "../lib/registry";
-import { cn } from "../lib/cn";
+import { accentFor, type SchemaAccent } from "./registry.js";
+import { cn } from "./cn.js";
 
 const ACCENT: Record<SchemaAccent, { border: string; bg: string; dot: string; stroke: string; text: string }> = {
   bitcoin: { border: "border-bitcoin/50", bg: "bg-bitcoin/[0.08]", dot: "bg-bitcoin", stroke: "#f7931a", text: "text-bitcoin" },

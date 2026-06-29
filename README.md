@@ -32,8 +32,9 @@ the draft NIP in [`spec/nip-draft.md`](spec/nip-draft.md).
 | [`spec/`](spec) | The format: human spec, executable **meta-schema**, and the **draft NIP**. |
 | [`schemas/`](schemas) | The **catalog** — one JSON per kind, ~23 entities across 10 core NIPs. |
 | [`packages/core`](packages/core) | `@nostr-schema/core` — registry, validation, **relationship traversal**, on-Nostr schema events. |
+| [`packages/react`](packages/react) | `@nostr-schema/react` — **drop-in React components** (`<NostrSchemaExplorer />`) that render the whole explorer. |
 | [`packages/cli`](packages/cli) | `nostr-schema` CLI — list / validate / inspect the catalog. |
-| [`apps/explorer`](apps/explorer) | A schema-driven explorer: a draggable/zoomable UML of the protocol + a live event browser. |
+| [`apps/explorer`](apps/explorer) | The explorer as a thin app, consuming `@nostr-schema/react`. |
 
 ## The model in 30 seconds
 
@@ -75,10 +76,34 @@ content.<path>`; `edge.match` is `coordinate | id | pubkey | kind`. Together the
 describe outgoing references, reverse lookups, self-references (e.g. author) and
 ids embedded in content.
 
-## Quick start
+## Embed the explorer (React)
+
+The whole explorer ships as a component. Install the package and render it —
+import the stylesheet once:
+
+```tsx
+import { NostrSchemaExplorer } from "@nostr-schema/react";
+import "@nostr-schema/react/styles.css";
+
+export default function App() {
+  return (
+    <div style={{ height: "100vh" }}>
+      {/* Bundled core catalog by default; pass `entities` for your own. */}
+      <NostrSchemaExplorer relay="wss://relay.damus.io" />
+    </div>
+  );
+}
+```
+
+`@nostr-schema/react` also exports `StructureCanvas`, `DataPanel`, `CATALOG`,
+`defaultRegistry`, and re-exports all of `@nostr-schema/core`, so a single import
+gets you the model, the data, and the UI.
+
+## Quick start (repo)
 
 ```bash
 pnpm install
+pnpm build        # build core + react (JS, types, styles.css)
 pnpm test         # validate the catalog + traversal engine
 pnpm validate     # validate every schema against the meta-schema
 pnpm explorer     # run the visual explorer

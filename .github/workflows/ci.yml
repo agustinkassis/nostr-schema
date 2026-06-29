@@ -19,7 +19,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node scripts/build-index.mjs
-      - run: pnpm -r exec tsc --noEmit
+      - run: node scripts/build-catalog.mjs
       - run: pnpm --filter @nostr-schema/core build
+      - run: pnpm -r exec tsc --noEmit
       - run: pnpm test
+      - run: pnpm --filter @nostr-schema/react build
       - run: pnpm --filter explorer build
